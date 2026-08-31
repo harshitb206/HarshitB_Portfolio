@@ -1066,19 +1066,66 @@ document.addEventListener("DOMContentLoaded", () => {
         broadcastForm.addEventListener("submit", (e) => {
             e.preventDefault();
             
+            const nameVal = document.getElementById("b-name").value;
+            const emailVal = document.getElementById("b-email").value;
+            const subjectVal = document.getElementById("b-subject").value;
+            const messageVal = document.getElementById("b-message").value;
+            const submitBtn = broadcastForm.querySelector("button[type='submit']");
+            
             if (broadcastAlert) {
                 broadcastAlert.className = "form-alert";
                 broadcastAlert.classList.remove("hidden");
                 broadcastAlert.textContent = "Sending message transmission...";
             }
             
-            setTimeout(() => {
+            // Disable inputs and submit button to prevent duplicate submissions
+            const inputs = broadcastForm.querySelectorAll("input, textarea, button");
+            inputs.forEach(input => input.disabled = true);
+            if (submitBtn) {
+                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Transmitting...`;
+            }
+            
+            fetch("https://formsubmit.co/ajax/harshitbhatia206@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    name: nameVal,
+                    email: emailVal,
+                    _subject: subjectVal || "New Portfolio Contact Message",
+                    message: messageVal,
+                    _captcha: "false"
+                })
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("Transmission failed");
+                }
+                return res.json();
+            })
+            .then(data => {
                 if (broadcastAlert) {
-                    broadcastAlert.classList.add("success");
+                    broadcastAlert.className = "form-alert success";
                     broadcastAlert.innerHTML = `<i class="fa-solid fa-circle-check"></i> Message sent successfully. Thank you!`;
                 }
                 broadcastForm.reset();
-            }, 1200);
+            })
+            .catch(err => {
+                console.error("FormSubmit Error:", err);
+                if (broadcastAlert) {
+                    broadcastAlert.className = "form-alert";
+                    broadcastAlert.innerHTML = `<i class="fa-solid fa-circle-xmark" style="color: #ef4444;"></i> Transmission failed. Please try again or email directly.`;
+                }
+            })
+            .finally(() => {
+                // Re-enable inputs
+                inputs.forEach(input => input.disabled = false);
+                if (submitBtn) {
+                    submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Dispatch Message`;
+                }
+            });
         });
     }
 
