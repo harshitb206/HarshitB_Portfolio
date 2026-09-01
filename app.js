@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
             timeline: "Jun 2025 – Jul 2025",
             domain: "Supervised ML & Financial Analytics",
             category: "deep-learning",
-            img: "https://media.gettyimages.com/id/2219427207/photo/closeup-of-young-asian-man-working-from-home-using-calculator-and-reviewing-financial.jpg?s=612x612&w=0&k=20&c=0HMGKNwUIxbOgsG6vw-OG1ZZAuaCyYV64TFLEsRFRfo=?auto=format&fit=crop&q=80&w=800",
+            img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800",
             github: "https://github.com/harshitb206/Expenza",
             badge: "FINTECH INTERN",
             tech: ["Python", "Scikit-Learn", "Pandas", "NumPy", "Flask", "Streamlit"],
